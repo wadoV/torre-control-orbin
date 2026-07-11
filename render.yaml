@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: orbin-torre-control
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon
+    plan: free
+    envVars:
+      # === Base de Datos (Supabase PostgreSQL) ===
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_CONNECTION_URL
+        sync: false  # Configurar manualmente en Render Dashboard
+      # === Seguridad ===
+      - key: N8N_ENCRYPTION_KEY
+        sync: false  # Configurar manualmente en Render Dashboard
+      # === Red ===
+      - key: N8N_PORT
+        value: "10000"
+      - key: WEBHOOK_URL
+        value: https://orbin-torre-control.onrender.com
+      - key: N8N_EDITOR_BASE_URL
+        value: https://orbin-torre-control.onrender.com
+      # === LLM API Keys (configurar en Dashboard) ===
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
