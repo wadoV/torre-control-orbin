@@ -4,16 +4,16 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     region: oregon
-    plan: free
+    plan: starter  # $7/mes — 512 MB RAM, sin spin-down, SSL incluido
     envVars:
-      # === Base de Datos (Supabase PostgreSQL) ===
+      # === Base de Datos (Supabase PostgreSQL — Torre-de-control) ===
       - key: DB_TYPE
         value: postgresdb
       - key: DB_POSTGRESDB_CONNECTION_URL
-        sync: false  # Configurar manualmente en Render Dashboard
+        sync: false  # Configurar en Dashboard con tu password de Supabase
       # === Seguridad ===
       - key: N8N_ENCRYPTION_KEY
-        sync: false  # Configurar manualmente en Render Dashboard
+        sync: false
       # === Red ===
       - key: N8N_PORT
         value: "10000"
@@ -21,7 +21,15 @@ services:
         value: https://orbin-torre-control.onrender.com
       - key: N8N_EDITOR_BASE_URL
         value: https://orbin-torre-control.onrender.com
-      # === LLM API Keys (configurar en Dashboard) ===
+      # === Anti-OOM (refuerzo — ya en Dockerfile) ===
+      - key: NODE_OPTIONS
+        value: "--max-old-space-size=400"
+      # === Supabase Direct Access (para nodos n8n) ===
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # === LLM API Keys ===
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENROUTER_API_KEY
