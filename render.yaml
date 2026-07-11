@@ -4,13 +4,21 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     region: oregon
-    plan: starter  # $7/mes — 512 MB RAM, sin spin-down, SSL incluido
+    plan: starter  # $7/mes
     envVars:
-      # === Base de Datos (Supabase PostgreSQL — Torre-de-control) ===
+      # === Base de Datos (Parámetros Individuales para n8n v2) ===
       - key: DB_TYPE
         value: postgresdb
-      - key: DB_POSTGRESDB_CONNECTION_URL
-        sync: false  # Configurar en Dashboard con tu password de Supabase
+      - key: DB_POSTGRESDB_HOST
+        value: db.nbwdrrohgmlfzihlyrkg.supabase.co
+      - key: DB_POSTGRESDB_PORT
+        value: "5432"
+      - key: DB_POSTGRESDB_DATABASE
+        value: postgres
+      - key: DB_POSTGRESDB_USER
+        value: postgres
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false  # Configurado automáticamente vía API/Dashboard
       # === Seguridad ===
       - key: N8N_ENCRYPTION_KEY
         sync: false
@@ -18,15 +26,15 @@ services:
       - key: N8N_PORT
         value: "10000"
       - key: WEBHOOK_URL
-        value: https://orbin-torre-control.onrender.com
+        value: https://torre-control-orbin.onrender.com
       - key: N8N_EDITOR_BASE_URL
-        value: https://orbin-torre-control.onrender.com
-      # === Anti-OOM (refuerzo — ya en Dockerfile) ===
+        value: https://torre-control-orbin.onrender.com
+      # === Anti-OOM ===
       - key: NODE_OPTIONS
         value: "--max-old-space-size=400"
       # === Supabase Direct Access (para nodos n8n) ===
       - key: SUPABASE_URL
-        sync: false
+        value: https://nbwdrrohgmlfzihlyrkg.supabase.co
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
       # === LLM API Keys ===
